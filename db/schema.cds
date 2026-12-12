@@ -1,4 +1,8 @@
-using {cuid, managed} from '@sap/cds/common';
+using {
+    cuid,
+    managed,
+    sap.common.CodeList
+} from '@sap/cds/common';
 using {
     Amount,
     Rate,
@@ -6,6 +10,11 @@ using {
 } from './type';
 
 namespace training.travel;
+
+entity TripStatuses : CodeList {
+    key code        : String(1); //A/C/I
+        criticality : Integer;
+}
 
 entity CostCenters : cuid {
     code : String(10);
@@ -20,7 +29,7 @@ entity TripCostAssignments : cuid, managed {
 
 entity Trips : cuid, managed {
     tripNumber         : Integer;
-    status             : String;
+    status             : Association to TripStatuses default 'D';
     employee           : Association to Employees;
     purpose            : String(200);
     startDate          : Date;
