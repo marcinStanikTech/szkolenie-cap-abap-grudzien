@@ -14,6 +14,7 @@ entity Trips : cuid, managed {
     settlementCurrency : String(3) default 'PLN';
     expenses           : Composition of many Expenses
                              on expenses.trip = $self;
+                             
 }
 
 entity Employees : cuid, managed {
