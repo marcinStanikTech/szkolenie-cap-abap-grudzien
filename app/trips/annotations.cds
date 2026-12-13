@@ -1,4 +1,6 @@
 using TravelService as service from '../../srv/service';
+using from '@sap/cds/common';
+
 annotate service.Trips with @(
     UI.FieldGroup #GeneratedGroup : {
         $Type : 'UI.FieldGroupType',
@@ -12,6 +14,8 @@ annotate service.Trips with @(
                 $Type : 'UI.DataField',
                 Label : 'status_code',
                 Value : status_code,
+                Criticality : status.criticality,
+                CriticalityRepresentation : #WithIcon,
             },
             {
                 $Type : 'UI.DataField',
@@ -38,6 +42,11 @@ annotate service.Trips with @(
                 Label : 'settlementCurrency_code',
                 Value : settlementCurrency_code,
             },
+            {
+                $Type : 'UI.DataField',
+                Value : employee_ID,
+                Label : '{i18n>Employeeid}',
+            },
         ],
     },
     UI.Facets : [
@@ -47,17 +56,31 @@ annotate service.Trips with @(
             Label : 'General Information',
             Target : '@UI.FieldGroup#GeneratedGroup',
         },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : 'Expenses',
+            ID : 'Expenses',
+            Target : 'expenses/@UI.LineItem#Expenses',
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : 'Cost Assignments',
+            ID : 'CostAssignments',
+            Target : 'costAssignments/@UI.LineItem#CostAssignments',
+        },
     ],
     UI.LineItem : [
         {
             $Type : 'UI.DataField',
-            Label : 'tripNumber',
+            Label : '{i18n>Tripnumber}',
             Value : tripNumber,
         },
         {
             $Type : 'UI.DataField',
             Label : 'status_code',
             Value : status_code,
+            Criticality : status.criticality,
+            CriticalityRepresentation : #WithIcon,
         },
         {
             $Type : 'UI.DataField',
@@ -75,31 +98,191 @@ annotate service.Trips with @(
             Value : endDate,
         },
     ],
+    UI.SelectionFields : [
+        isAbroad,
+    ],
+    UI.HeaderInfo : {
+        TypeImageUrl : 'sap-icon://flight',
+        TypeName : '',
+        TypeNamePlural : '',
+        Title : {
+            $Type : 'UI.DataField',
+            Value : purpose,
+        },
+    },
 );
 
 annotate service.Trips with {
-    employee @Common.ValueList : {
-        $Type : 'Common.ValueListType',
-        CollectionPath : 'Employees',
-        Parameters : [
+    employee @(
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'Employees',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : employee_ID,
+                    ValueListProperty : 'ID',
+                },
+                {
+                    $Type : 'Common.ValueListParameterDisplayOnly',
+                    ValueListProperty : 'employeeNumber',
+                },
+            ],
+        },
+        Common.ValueListWithFixedValues : true,
+        Common.Text : employee.name,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+    )
+};
+
+annotate service.Trips with {
+    isAbroad @Common.Label : '{i18n>IsAbroad}'
+};
+
+annotate service.Expenses with @(
+    UI.LineItem #Expenses : [
+        {
+            $Type : 'UI.DataField',
+            Value : amount,
+            Label : 'amount',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : currency_code,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : description,
+            Label : 'description',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : exchangeRate,
+            Label : 'exchangeRate',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : expenseDate,
+            Label : 'expenseDate',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : expenseType,
+            Label : 'expenseType',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : modifiedAt,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : modifiedBy,
+        },
+    ],
+    UI.Facets : [
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : 'Basic Information',
+            ID : 'BasicInformation',
+            Target : '@UI.FieldGroup#BasicInformation',
+        },
+    ],
+    UI.FieldGroup #BasicInformation : {
+        $Type : 'UI.FieldGroupType',
+        Data : [
             {
-                $Type : 'Common.ValueListParameterInOut',
-                LocalDataProperty : employee_ID,
-                ValueListProperty : 'ID',
+                $Type : 'UI.DataField',
+                Value : amount,
+                Label : 'amount',
             },
             {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'employeeNumber',
+                $Type : 'UI.DataField',
+                Value : expenseType,
+                Label : 'expenseType',
             },
             {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'name',
+                $Type : 'UI.DataField',
+                Value : expenseDate,
+                Label : 'expenseDate',
             },
             {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'email',
+                $Type : 'UI.DataField',
+                Value : exchangeRate,
+                Label : 'exchangeRate',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : currency_code,
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : description,
+                Label : 'description',
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : modifiedBy,
+            },
+            {
+                $Type : 'UI.DataField',
+                Value : modifiedAt,
             },
         ],
-    }
+    },
+    UI.HeaderInfo : {
+        Title : {
+            $Type : 'UI.DataField',
+            Value : description,
+        },
+        TypeName : '',
+        TypeNamePlural : '',
+        TypeImageUrl : 'sap-icon://travel-expense-report',
+    },
+);
+
+annotate service.TripCostAssignments with @(
+    UI.LineItem #CostAssignments : [
+        {
+            $Type : 'UI.DataField',
+            Value : trip_ID,
+            Label : 'trip_ID',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : sharePercent,
+            Label : 'sharePercent',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : modifiedBy,
+        },
+    ]
+);
+
+annotate service.TripCostAssignments with {
+    trip @Common.FieldControl : #ReadOnly
+};
+
+annotate service.Employees with {
+    ID @(
+        Common.Text : name,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+)};
+
+annotate service.Currencies with {
+    code @(
+        Common.Text : descr,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+)};
+
+annotate service.Trips with {
+    settlementCurrency @Common.ValueListWithFixedValues : true
+};
+
+annotate service.Trips with {
+    status @(
+        Common.Text : status.name,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+    )
 };
 

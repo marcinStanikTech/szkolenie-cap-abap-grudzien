@@ -139,6 +139,23 @@
                     "route": "ExpensesObjectPage"
                   }
                 }
+              },
+              "content": {
+                "header": {
+                  "aiNotice": false
+                }
+              },
+              "controlConfiguration": {
+                "expenses/@com.sap.vocabularies.UI.v1.LineItem#Expenses": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                },
+                "costAssignments/@com.sap.vocabularies.UI.v1.LineItem#CostAssignments": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
               }
             }
           }
