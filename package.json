@@ -20,5 +20,15 @@
   ],
   "sapux": [
     "app/trips"
-  ]
+  ],
+  "cds": {
+    "requires": {
+      "FrankfurterApi": {
+        "kind": "rest",
+        "credentials": {
+          "url": "https://api.frankfurter.dev/v2"
+        }
+      }
+    }
+  }
 }

@@ -46,6 +46,14 @@ export class TravelService extends cds.ApplicationService {
       await UPDATE(Trips, ID).with({ status_code: newStatus })
     }
 
+    this.on('getExchangeRate', async (req) => {
+      const { fromCurrency, toCurrency, date = new Date().toISOString().slice(0, 10) } = req.data
+      const API = await cds.connect.to('FrankfurterApi')
+      const result = await API.get(`/rate/${fromCurrency}/${toCurrency}?date=${date}`)
+      console.log(result.rate)
+      return result.rate
+
+    })
 
     return super.init()
   }

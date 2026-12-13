@@ -68,6 +68,12 @@ annotate service.Trips with @(
             ID : 'CostAssignments',
             Target : 'costAssignments/@UI.LineItem#CostAssignments',
         },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : 'Attachment',
+            ID : 'Attachment',
+            Target : '@UI.FieldGroup#Attachment',
+        },
     ],
     UI.LineItem : [
         {
@@ -143,7 +149,22 @@ annotate service.Trips with @(
             ID : 'StatusUpdate',
             Label : 'Status Update',
         },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'TravelService.EntityContainer/getExchangeRate',
+            Label : 'getExchangeRate',
+        },
     ],
+    UI.FieldGroup #Attachment : {
+        $Type : 'UI.FieldGroupType',
+        Data : [
+            {
+                $Type : 'UI.DataField',
+                Value : receipt,
+                Label : 'receipt',
+            },
+        ],
+    },
 );
 
 annotate service.Trips with {
@@ -261,6 +282,11 @@ annotate service.Expenses with @(
                 $Type : 'UI.DataField',
                 Value : modifiedAt,
             },
+            {
+                $Type : 'UI.DataField',
+                Value : attachment,
+                Label : 'attachment',
+            },
         ],
     },
     UI.HeaderInfo : {
@@ -271,6 +297,16 @@ annotate service.Expenses with @(
         TypeName : '',
         TypeNamePlural : '',
         TypeImageUrl : 'sap-icon://travel-expense-report',
+    },
+    UI.FieldGroup #Attachments : {
+        $Type : 'UI.FieldGroupType',
+        Data : [
+            {
+                $Type : 'UI.DataField',
+                Value : receipt,
+                Label : 'receipt',
+            },
+        ],
     },
 );
 

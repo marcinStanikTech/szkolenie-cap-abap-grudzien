@@ -34,3 +34,6 @@ Content-Type: application/json
   "exchangeRate": 4.29,
   "amountLocal": 278.85
 }
+
+### Frankfurter: kurs EUR -> PLN
+GET http://localhost:4004/odata/v4/travel/getExchangeRate(fromCurrency='EUR',toCurrency='PLN')

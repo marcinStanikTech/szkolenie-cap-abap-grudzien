@@ -1,4 +1,5 @@
 using {training.travel as db} from '../db/schema';
+using {Rate} from '../db/type';
 
 service TravelService {
     @odata.draft.enabled
@@ -12,7 +13,6 @@ service TravelService {
             action reject(in: $self);
         };
 
-    @readonly
     entity Expenses            as projection on db.Expenses;
 
     @readonly
@@ -25,5 +25,11 @@ service TravelService {
     entity TripStatuses        as projection on db.TripStatuses;
 
     @Common.SideEffects: {TargetEntities: ['/TravelService.EntityContainer/Trips']}
-    action settleApproved() returns Integer;
+    action   settleApproved()                                                            returns Integer;
+
+    function getExchangeRate(fromCurrency: String(3), toCurrency: String(3), date: Date) returns Rate;
 }
+
+annotate TravelService.Trips with actions {
+    approve @requires: 'TripApprover';
+};
