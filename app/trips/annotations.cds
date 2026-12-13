@@ -7,6 +7,16 @@ annotate service.Trips with @(
         Data : [
             {
                 $Type : 'UI.DataField',
+                Label : 'endDate',
+                Value : endDate,
+            },
+            {
+                $Type : 'UI.DataField',
+                Label : 'startDate',
+                Value : startDate,
+            },
+            {
+                $Type : 'UI.DataField',
                 Label : 'tripNumber',
                 Value : tripNumber,
             },
@@ -21,16 +31,6 @@ annotate service.Trips with @(
                 $Type : 'UI.DataField',
                 Label : 'purpose',
                 Value : purpose,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'startDate',
-                Value : startDate,
-            },
-            {
-                $Type : 'UI.DataField',
-                Label : 'endDate',
-                Value : endDate,
             },
             {
                 $Type : 'UI.DataField',
@@ -284,5 +284,9 @@ annotate service.Trips with {
         Common.Text : status.name,
         Common.Text.@UI.TextArrangement : #TextOnly,
     )
+};
+
+annotate service.Trips with {
+    tripNumber @Common.FieldControl : #ReadOnly
 };
 
