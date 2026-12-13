@@ -97,6 +97,16 @@ annotate service.Trips with @(
             Label : 'endDate',
             Value : endDate,
         },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'TravelService.submit',
+            Label : 'submit',
+        },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'TravelService.EntityContainer/settleApproved',
+            Label : '{i18n>Settleapproved}',
+        },
     ],
     UI.SelectionFields : [
         isAbroad,
@@ -110,6 +120,30 @@ annotate service.Trips with @(
             Value : purpose,
         },
     },
+    UI.Identification : [
+        {
+            $Type : 'UI.DataFieldForActionGroup',
+            Actions : [
+                {
+                    $Type : 'UI.DataFieldForAction',
+                    Action : 'TravelService.approve',
+                    Label : '{i18n>Approve}',
+                },
+                {
+                    $Type : 'UI.DataFieldForAction',
+                    Action : 'TravelService.reject',
+                    Label : '{i18n>Reject}',
+                },
+                {
+                    $Type : 'UI.DataFieldForAction',
+                    Action : 'TravelService.submit',
+                    Label : '{i18n>Submit}',
+                },
+            ],
+            ID : 'StatusUpdate',
+            Label : 'Status Update',
+        },
+    ],
 );
 
 annotate service.Trips with {
